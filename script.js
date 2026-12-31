@@ -113,6 +113,8 @@
   // Active effect collections
   const rockets = [];
   const particles = [];
+  const smokes = []; // realistic glowing firework smoke clouds
+  const glitters = []; // long-lasting falling golden glitter dust
   const flashes = [];
   const ignitions = [];
   const decoLanterns = []; // 3-depth Canvas Bengali paper lanterns (15-24 desktop, 8-14 mobile)
@@ -247,129 +249,6 @@
       bgCtx.fill();
       bgCtx.restore();
     }
-
-    // 3-plane distant illuminated city skyline + dark foreground rooftops + bottom reflections
-    const reflectionH = Math.max(22, height * 0.045);
-    const cityBase = height - reflectionH;
-    const layers = [
-      {
-        color: "rgba(32, 31, 62, 0.74)",
-        minH: height * 0.045,
-        maxH: height * 0.145,
-        minW: Math.max(12, width * 0.014),
-        maxW: Math.max(30, width * 0.034),
-        litChance: 0.3,
-        winAlpha: 0.26,
-        mist: "rgba(64, 48, 82, 0.28)",
-      },
-      {
-        color: "rgba(18, 20, 42, 0.92)",
-        minH: height * 0.032,
-        maxH: height * 0.108,
-        minW: Math.max(14, width * 0.016),
-        maxW: Math.max(36, width * 0.042),
-        litChance: 0.52,
-        winAlpha: 0.48,
-        mist: "rgba(32, 26, 52, 0.22)",
-      },
-      {
-        color: "#0b0d1b",
-        minH: height * 0.016,
-        maxH: height * 0.056,
-        minW: Math.max(18, width * 0.022),
-        maxW: Math.max(48, width * 0.056),
-        litChance: 0.34,
-        winAlpha: 0.38,
-        mist: null,
-      },
-    ];
-
-    layers.forEach((layer, idx) => {
-      let x = -10;
-      while (x < width + 18) {
-        const bw = layer.minW + rand() * (layer.maxW - layer.minW);
-        const cluster =
-          0.74 +
-          0.32 * Math.sin((x / width) * Math.PI * 2.3 + idx * 1.2) +
-          0.24 * rand();
-        const bh = Math.min(
-          layer.maxH * 1.18,
-          (layer.minH + rand() * (layer.maxH - layer.minH)) * cluster
-        );
-        const by = cityBase - bh;
-
-        bgCtx.fillStyle = layer.color;
-        bgCtx.fillRect(x, by, bw + 1, bh + 2);
-
-        if (bh > height * 0.075 && rand() > 0.56) {
-          const capW = bw * (0.44 + rand() * 0.3);
-          const capH = 4 + rand() * 9;
-          bgCtx.fillRect(x + (bw - capW) * 0.5, by - capH, capW, capH + 1);
-          if (rand() > 0.65) {
-            const spH = 8 + rand() * 14;
-            bgCtx.fillRect(x + bw * 0.5 - 0.5, by - capH - spH, 1, spH);
-            bgCtx.fillStyle = "rgba(255, 110, 110, 0.52)";
-            bgCtx.beginPath();
-            bgCtx.arc(x + bw * 0.5, by - capH - spH, 1.1, 0, Math.PI * 2);
-            bgCtx.fill();
-          }
-        }
-
-        if (rand() < layer.litChance && bw > 14 && bh > 20) {
-          const cols = Math.max(2, Math.floor((bw - 5) / 5));
-          const rows = Math.max(2, Math.floor((bh - 7) / 5.5));
-          for (let r = 0; r < rows; r++) {
-            if (rand() > 0.52) continue;
-            for (let c = 0; c < cols; c++) {
-              if (rand() > 0.36) continue;
-              const wx = x + 3 + c * ((bw - 6) / cols);
-              const wy = by + 4 + r * 5.2;
-              if (wy > cityBase - 4) continue;
-              const warm = rand() > 0.22;
-              const a = layer.winAlpha * (0.45 + rand() * 0.55);
-              bgCtx.fillStyle = warm
-                ? `rgba(248, 214, 152, ${a.toFixed(3)})`
-                : `rgba(244, 198, 216, ${(a * 0.72).toFixed(3)})`;
-              bgCtx.fillRect(wx, wy, 1.7, 2.1);
-            }
-          }
-        }
-        x += bw - rand() * 3;
-      }
-
-      if (layer.mist) {
-        const mg = bgCtx.createLinearGradient(
-          0,
-          cityBase - layer.maxH * 1.1,
-          0,
-          cityBase
-        );
-        mg.addColorStop(0, "rgba(0,0,0,0)");
-        mg.addColorStop(0.65, layer.mist);
-        mg.addColorStop(1, "rgba(13, 15, 29, 0.4)");
-        bgCtx.fillStyle = mg;
-        bgCtx.fillRect(0, cityBase - layer.maxH * 1.1, width, layer.maxH * 1.1);
-      }
-    });
-
-    // Subtle dark water / rooftop reflection strip at bottom edge
-    const refGrad = bgCtx.createLinearGradient(0, cityBase, 0, height);
-    refGrad.addColorStop(0, "#0b0d1b");
-    refGrad.addColorStop(1, "#070812");
-    bgCtx.fillStyle = refGrad;
-    bgCtx.fillRect(0, cityBase, width, reflectionH + 2);
-
-    // Warm subtle horizontal city-light reflections
-    for (let i = 0; i < 24; i++) {
-      const rx = rand() * width;
-      const ry = cityBase + 3 + rand() * (reflectionH - 6);
-      const rw = 10 + rand() * 28;
-      bgCtx.fillStyle =
-        rand() > 0.35
-          ? "rgba(232, 201, 155, 0.09)"
-          : "rgba(244, 198, 216, 0.07)";
-      bgCtx.fillRect(rx, ry, rw, 1.2);
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -487,6 +366,43 @@
       alpha: isUser ? 0.28 : depth === 0 ? 0.09 : 0.14,
       depth,
     });
+
+    // Realistic glowing firework smoke clouds
+    const smokeCount = isUser ? 3 : 1;
+    for (let s = 0; s < smokeCount; s++) {
+      if (smokes.length > 26) smokes.shift();
+      smokes.push({
+        x: x + randomBetween(-22, 22),
+        y: y + randomBetween(-18, 18),
+        r: (isUser ? 34 : 20) + randomBetween(0, 18),
+        grow: isUser ? 26 : 16,
+        vx: randomBetween(-6, 6),
+        vy: randomBetween(-8, -2),
+        alpha: isUser ? 0.16 : 0.07,
+        color: flashColorMap[type] || "#E8C99B",
+      });
+    }
+
+    // Long-lasting falling golden glitter dust for user fireworks & willow/gold bursts
+    if (isUser || type === "whiteWillow" || type === "cracklingGold") {
+      const gCount = isUser ? (isMobileWidth() ? 18 : 30) : 10;
+      for (let g = 0; g < gCount; g++) {
+        if (glitters.length > (isMobileWidth() ? 110 : 200)) glitters.shift();
+        const ga = Math.random() * Math.PI * 2;
+        const gd = randomBetween(10, isUser ? 72 : 42);
+        glitters.push({
+          x: x + Math.cos(ga) * gd,
+          y: y + Math.sin(ga) * gd,
+          vx: randomBetween(-10, 10),
+          vy: randomBetween(14, 34),
+          alpha: isUser ? 0.92 : 0.58,
+          decay: randomBetween(0.24, 0.42),
+          r: randomBetween(0.9, 1.8),
+          phase: Math.random() * Math.PI * 2,
+          color: g % 3 === 0 ? "#F4C6D8" : "#FFF3D6",
+        });
+      }
+    }
 
     const addSpark = (cfg) => {
       pushParticle({
@@ -841,9 +757,11 @@
       Math.cos(timeSec * l.swayFreq + l.swayPhase) * l.swayFreq * l.swayAmp;
     const tilt = Math.max(-0.14, Math.min(0.14, swayVel * 0.005 + l.shapeTilt));
 
+    // Decorative lanterns fade out cleanly before overlapping the top header text
+    const safeTopY = getHeaderSafeY() + 26;
     let alpha = l.depth === 0 ? 0.62 : l.depth === 1 ? 0.86 : 0.96;
-    if (l.y < height * 0.15) {
-      alpha *= Math.max(0, l.y / (height * 0.15));
+    if (l.y < safeTopY) {
+      alpha *= Math.max(0, (l.y - (safeTopY - 90)) / 90);
     }
 
     ctx.save();
@@ -993,6 +911,27 @@
     activePausedWish = wObj;
     wObj.paused = true;
     wObj.el.classList.add("is-paused");
+
+    // Soft magical golden-blush light aura & rising stardust at the tapped lantern
+    const lx = wObj.laneRatio * width;
+    const ly = wObj.y;
+    ignitions.push({ x: lx, y: ly, r: 42, alpha: 0.92, color: "#FFE8B8" });
+    flashes.push({ x: lx, y: ly, r: 140, color: "#F4C6D8", alpha: 0.22, depth: 1 });
+    for (let i = 0; i < 16; i++) {
+      const a = (Math.PI * 2 * i) / 16;
+      glitters.push({
+        x: lx + Math.cos(a) * 16,
+        y: ly + Math.sin(a) * 16,
+        vx: Math.cos(a) * randomBetween(12, 34),
+        vy: Math.sin(a) * randomBetween(12, 34) - 16,
+        alpha: 0.95,
+        decay: 0.55,
+        r: randomBetween(1.2, 2.2),
+        phase: Math.random() * Math.PI * 2,
+        color: i % 2 === 0 ? "#F4C6D8" : "#FFE4A3",
+      });
+    }
+
     lastFocusedEl = document.activeElement;
     if (wishModalTitle) wishModalTitle.textContent = wObj.wish.title;
     if (wishModalBody) wishModalBody.textContent = wObj.wish.body;
@@ -1223,21 +1162,22 @@
       grandWarmthBoost = Math.max(0, grandWarmthBoost - dt * 0.25);
     }
 
-    // Continuous natural-rhythm ambient fireworks (3-6 visible effects at varied stages)
+    // Continuous natural-rhythm ambient fireworks (framed cleanly below top header!)
+    const ambientMinY = Math.min(height * 0.42, getHeaderSafeY() + 36);
+    const ambientMaxY = Math.max(ambientMinY + 90, height * 0.58);
     if (isVisible && timestamp >= nextAmbientAt) {
       const activeCount = rockets.length + Math.floor(particles.length / 45);
       if (activeCount < (isMobileWidth() ? 4 : 6)) {
         const batch = Math.random() > 0.62 ? 2 : 1;
         for (let b = 0; b < batch; b++) {
           const tx = randomBetween(width * 0.1, width * 0.9);
-          const ty = randomBetween(height * 0.12, height * 0.5);
+          const ty = randomBetween(ambientMinY, ambientMaxY);
           launchFirework(tx, ty, {
             isUser: false,
             depth: Math.random() > 0.35 ? 0 : 1,
           });
         }
       }
-      // Natural rhythm: brief lively sequence followed by an occasional calm breath
       ambientQuietPhase = Math.random() > 0.78;
       nextAmbientAt =
         timestamp +
@@ -1246,7 +1186,7 @@
           : randomBetween(680, 1280));
     }
 
-    // Update flashes & ignition rings
+    // Update flashes, ignition rings, luminous smoke & falling glitter
     for (let i = flashes.length - 1; i >= 0; i--) {
       flashes[i].alpha -= dt * 0.48;
       if (flashes[i].alpha <= 0.005) flashes.splice(i, 1);
@@ -1255,6 +1195,21 @@
       ignitions[i].r += dt * 42;
       ignitions[i].alpha -= dt * 2.4;
       if (ignitions[i].alpha <= 0.02) ignitions.splice(i, 1);
+    }
+    for (let i = smokes.length - 1; i >= 0; i--) {
+      const sm = smokes[i];
+      sm.x += sm.vx * dt;
+      sm.y += sm.vy * dt;
+      sm.r += sm.grow * dt;
+      sm.alpha -= dt * 0.055;
+      if (sm.alpha <= 0.004) smokes.splice(i, 1);
+    }
+    for (let i = glitters.length - 1; i >= 0; i--) {
+      const gl = glitters[i];
+      gl.x += gl.vx * dt;
+      gl.y += gl.vy * dt;
+      gl.alpha -= gl.decay * dt;
+      if (gl.alpha <= 0.02 || gl.y > height) glitters.splice(i, 1);
     }
 
     // Update rockets
@@ -1341,6 +1296,21 @@
     }
 
     // TRUE 3D DEPTH COMPOSITING ORDER:
+    // 0. Expanding luminous firework smoke clouds
+    for (const sm of smokes) {
+      ctx.save();
+      ctx.globalAlpha = sm.alpha;
+      const sg = ctx.createRadialGradient(sm.x, sm.y, 4, sm.x, sm.y, sm.r);
+      sg.addColorStop(0, sm.color);
+      sg.addColorStop(0.55, "rgba(180, 170, 210, 0.32)");
+      sg.addColorStop(1, "rgba(16, 22, 41, 0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     // 1. Distant ambient fireworks (depth 0)
     drawFireworkLayer(0, timestamp);
     // 2. Far decorative lanterns (depth 0)
@@ -1349,8 +1319,43 @@
     for (const l of decoLanterns) if (l.depth === 1) drawCanvasLantern(l, timeSec);
     // 4. Closer & User-controlled spectacular fireworks (depth 1)
     drawFireworkLayer(1, timestamp);
-    // 5. Foreground decorative lanterns (depth 2 — pass in front of distant bursts!)
+    // 5. Long-lasting falling golden glitter dust
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (const gl of glitters) {
+      const tw = 0.5 + 0.5 * Math.sin(timeSec * 14 + gl.phase);
+      ctx.globalAlpha = Math.max(0, Math.min(1, gl.alpha * tw));
+      ctx.fillStyle = gl.color;
+      ctx.beginPath();
+      ctx.arc(gl.x, gl.y, gl.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    // 6. Foreground decorative lanterns (depth 2 — pass in front of distant bursts!)
     for (const l of decoLanterns) if (l.depth === 2) drawCanvasLantern(l, timeSec);
+
+    // 7. Dynamic subtle firework reflection shimmer over the dark waterfront at bottom
+    if (flashes.length > 0) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const waterY = height * 0.88;
+      for (const f of flashes) {
+        ctx.globalAlpha = f.alpha * 0.36;
+        const rg = ctx.createRadialGradient(
+          f.x,
+          waterY,
+          4,
+          f.x,
+          waterY,
+          f.r * 0.62
+        );
+        rg.addColorStop(0, f.color);
+        rg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(f.x - f.r * 0.65, height * 0.78, f.r * 1.3, height * 0.22);
+      }
+      ctx.restore();
+    }
 
     // 6. Tactile ignition flashes
     ctx.save();
