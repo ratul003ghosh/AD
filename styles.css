@@ -1,0 +1,1160 @@
+/* ==========================================================================
+   A Sky Full of Wishes — Anindita 2027
+   Mobile-First, Vertical-Scroll Cinematic Nighttime Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Core Night Palette */
+  --bg-deep: #070514;
+  --bg-navy: #0c122d;
+  --bg-purple: #160f30;
+  --bg-indigo: #1a1740;
+
+  /* Signature Blush-Pink & Cinematic K-Drama Design Tokens */
+  --blush-pink: #f4c6d8;
+  --rose-pink: #de96b7;
+  --dusty-rose: #b87596;
+  --rose-gold: #d8b68c;
+  --ivory: #f7f0e8;
+  --midnight: #171629;
+  --deep-purple: #282039;
+
+  /* Accents */
+  --gold: #f5cb78;
+  --gold-bright: #ffe4a3;
+  --gold-warm: #f3a653;
+  --pink-soft: var(--blush-pink);
+  --lavender: #c9b2ff;
+
+  /* Text */
+  --text-main: var(--ivory);
+  --text-soft: rgba(247, 240, 232, 0.84);
+  --text-muted: rgba(247, 240, 232, 0.64);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-kr: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* Layout */
+  --radius-pill: 999px;
+}
+
+/* Reset & Strict Vertical-Scroll Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  background: var(--bg-deep);
+  color: var(--text-main);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+}
+
+/* Shared Typography */
+.section-title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5.6vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+}
+
+.section-lead {
+  margin: 0 auto;
+  max-width: 34rem;
+  font-size: clamp(0.96rem, 2.3vw, 1.08rem);
+  font-weight: 300;
+  color: var(--text-soft);
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    background-color 0.28s ease, border-color 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-gold {
+  color: #140f24;
+  background: linear-gradient(135deg, #ffe2a4 0%, #f3be68 100%);
+  box-shadow: 0 10px 30px rgba(245, 203, 120, 0.28),
+    0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(245, 203, 120, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 1 — OPENING HERO (PRESERVED KATH GOLAP DESIGN)
+   ========================================================================== */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem 4.5rem;
+  background: radial-gradient(circle at 50% 35%, #231a3d 0%, #090616 78%);
+  text-align: center;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: none;
+  opacity: 0.92;
+  animation: heroBreath 18s ease-in-out infinite alternate;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 50% 44%,
+      rgba(10, 7, 22, 0.38) 0%,
+      rgba(8, 6, 20, 0.62) 60%,
+      rgba(7, 5, 20, 0.88) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(8, 6, 20, 0.35) 0%,
+      rgba(8, 6, 20, 0.25) 38%,
+      rgba(7, 5, 20, 0.78) 100%
+    );
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+      1.5px 1.5px at 14% 22%,
+      rgba(255, 248, 225, 0.6),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 82% 18%,
+      rgba(255, 248, 225, 0.55),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 72% 76%,
+      rgba(245, 203, 120, 0.5),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 28% 80%,
+      rgba(244, 198, 216, 0.45),
+      transparent
+    );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.hero-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hero-title-main {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 7vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: #ffffff;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.65);
+}
+
+.hero-name {
+  font-family: var(--font-serif);
+  font-size: clamp(3.1rem, 11vw, 5.8rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.05;
+  background: linear-gradient(120deg, #fff8e6 0%, #f5cb78 52%, #f4c6d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.58));
+}
+
+.hero-subtitle {
+  margin: 1.35rem 0 2.3rem;
+  max-width: 28rem;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  font-weight: 300;
+  color: rgba(255, 250, 242, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+}
+
+.reveal-hero {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroFadeUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-eyebrow.reveal-hero {
+  animation-delay: 0.2s;
+}
+.hero-title.reveal-hero {
+  animation-delay: 0.48s;
+}
+.hero-subtitle.reveal-hero {
+  animation-delay: 0.78s;
+}
+.hero-cta.reveal-hero {
+  animation-delay: 1.08s;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0.72;
+}
+
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(245, 203, 120, 0.85), transparent);
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBreath {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.8);
+    transform-origin: top;
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* ==========================================================================
+   SECTION 2 — INTERACTIVE FIREWORKS & FANUSH FESTIVAL
+   ========================================================================== */
+.celebration-section {
+  position: relative;
+  min-height: 106vh;
+  min-height: 106svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(3.2rem, 7.5vh, 4.75rem) 1.25rem clamp(9rem, 18vh, 12rem);
+  background: linear-gradient(
+    to bottom,
+    #040614 0%,
+    #09102b 42%,
+    #151438 76%,
+    #1c1738 92%,
+    #060512 100%
+  );
+  text-align: center;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Critical Android mobile scroll safety */
+  touch-action: pan-y pinch-zoom;
+}
+
+.night-backdrop-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.night-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+      ellipse 46% 18% at 22% 28%,
+      rgba(48, 56, 112, 0.16) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 20% at 78% 36%,
+      rgba(64, 48, 108, 0.15) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 22% at 50% 62%,
+      rgba(42, 34, 82, 0.18) 0%,
+      transparent 76%
+    );
+  animation: cloudDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translate3d(-1.2%, 0, 0);
+  }
+  to {
+    transform: translate3d(1.2%, -0.8%, 0);
+  }
+}
+
+.fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.celebration-header {
+  position: relative;
+  z-index: 5;
+  max-width: 39rem;
+  padding: 0.75rem 0.75rem;
+  pointer-events: none;
+}
+
+.celebration-header .section-title {
+  margin-bottom: 0.7rem;
+  text-shadow: 0 4px 26px rgba(4, 5, 16, 0.88);
+}
+
+.celebration-header .section-lead {
+  text-shadow: 0 2px 16px rgba(4, 5, 16, 0.88);
+}
+
+.interaction-hint {
+  margin: 0.95rem auto 0;
+  max-width: 34rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: rgba(244, 198, 216, 0.86);
+  text-shadow: 0 1px 12px rgba(4, 5, 16, 0.92);
+}
+
+.fanush-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Realistic Traditional Bengali Paper Sky Lanterns */
+.lantern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.3s ease;
+}
+
+.lantern-wish {
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 18px rgba(255, 188, 92, 0.44));
+}
+
+.lantern-decorative {
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(245, 164, 72, 0.32));
+}
+
+.lantern-svg {
+  display: block;
+  width: var(--size, 50px);
+  height: auto;
+  overflow: visible;
+  animation: lanternSway var(--sway-dur, 5s) ease-in-out infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.lantern-wish:hover,
+.lantern-wish:focus-visible {
+  z-index: 6;
+  filter: drop-shadow(0 0 26px rgba(255, 214, 126, 0.86));
+}
+
+.lantern-wish:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.lantern-wish.is-paused {
+  z-index: 7;
+  filter: drop-shadow(0 0 34px rgba(255, 224, 146, 0.96))
+    drop-shadow(0 0 68px rgba(245, 174, 78, 0.52));
+}
+
+.lantern-wish.is-paused .lantern-svg {
+  animation-play-state: paused;
+  transform: scale(1.14);
+}
+
+.lantern-burner-glow {
+  transform-origin: center;
+  animation: flameFlicker 1.7s ease-in-out infinite alternate;
+}
+
+/* Large Translucent Glass-Style Wish Card Modal */
+.wish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem;
+  cursor: default;
+}
+
+.wish-modal[hidden] {
+  display: none;
+}
+
+.wish-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 16, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wish-modal-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 86svh;
+  overflow-y: auto;
+  padding: 2.5rem 1.75rem 2.25rem;
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(
+    155deg,
+    rgba(28, 22, 50, 0.94) 0%,
+    rgba(13, 12, 30, 0.96) 100%
+  );
+  border: 1px solid rgba(244, 198, 216, 0.34);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.68),
+    0 0 48px rgba(244, 198, 216, 0.14);
+  animation: wishCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wish-modal-close {
+  position: absolute;
+  top: 0.95rem;
+  right: 0.95rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 240, 232, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(247, 240, 232, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wish-modal-close:hover {
+  color: #ffffff;
+  background: rgba(244, 198, 216, 0.18);
+  border-color: rgba(244, 198, 216, 0.52);
+}
+
+.wish-modal-title {
+  margin: 0 0 1.25rem;
+  padding: 0 1.75rem 1.05rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 5.4vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.16;
+  color: var(--blush-pink);
+  border-bottom: 1px solid rgba(216, 182, 140, 0.28);
+}
+
+.wish-modal-body {
+  margin: 0;
+  font-size: clamp(1.02rem, 2.7vw, 1.16rem);
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--ivory);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (min-width: 640px) {
+  .wish-modal-card {
+    padding: 3rem 2.75rem 2.75rem;
+  }
+}
+
+@keyframes wishCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lanternSway {
+  from {
+    transform: rotate(-2.8deg) translateX(-2px);
+  }
+  to {
+    transform: rotate(2.8deg) translateX(2px);
+  }
+}
+
+@keyframes flameFlicker {
+  from {
+    opacity: 0.78;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================================================
+   SECTION 3 — KOREAN DRAMA ATMOSPHERE (BLUSH-PINK CINEMATIC OPENING CREDITS)
+   ========================================================================== */
+.kdrama-section {
+  min-height: 96vh;
+  min-height: 96svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(5.2rem, 11vh, 7.5rem) 1.5rem clamp(3.6rem, 8vh, 5.2rem);
+  background: var(--midnight);
+  text-align: center;
+}
+
+.kdrama-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.kdrama-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/seoul-pink-night.jpg");
+  background-size: cover;
+  background-position: 64% 34%;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: kdramaZoom 18s ease-in-out infinite alternate;
+}
+
+.kdrama-grade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      to bottom,
+      rgba(6, 5, 18, 0.88) 0%,
+      rgba(23, 22, 41, 0.48) 26%,
+      rgba(40, 32, 57, 0.44) 55%,
+      rgba(23, 22, 41, 0.68) 84%,
+      rgba(8, 6, 22, 0.94) 100%
+    ),
+    radial-gradient(
+      ellipse 72% 58% at 50% 48%,
+      rgba(23, 22, 41, 0.42) 0%,
+      rgba(40, 32, 57, 0.28) 54%,
+      rgba(16, 13, 30, 0.62) 100%
+    ),
+    radial-gradient(
+      circle at 82% 38%,
+      rgba(222, 150, 183, 0.14) 0%,
+      transparent 48%
+    );
+}
+
+.kdrama-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.038;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.letterbox-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: clamp(20px, 4vw, 44px);
+  background: #060512;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.letterbox-top {
+  top: 0;
+}
+
+.letterbox-bottom {
+  bottom: 0;
+}
+
+.bokeh-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(16px);
+  opacity: 0.28;
+  animation: bokehFloat 14s ease-in-out infinite alternate;
+}
+
+.bokeh-1 {
+  width: 84px;
+  height: 84px;
+  top: 20%;
+  left: 12%;
+  background: rgba(244, 198, 216, 0.42);
+}
+
+.bokeh-2 {
+  width: 64px;
+  height: 64px;
+  bottom: 24%;
+  right: 14%;
+  background: rgba(222, 150, 183, 0.45);
+  animation-delay: -4s;
+}
+
+.bokeh-3 {
+  width: 52px;
+  height: 52px;
+  top: 56%;
+  left: 18%;
+  background: rgba(216, 182, 140, 0.36);
+  animation-delay: -7s;
+}
+
+.bokeh-4 {
+  width: 72px;
+  height: 72px;
+  top: 24%;
+  right: 20%;
+  background: rgba(244, 198, 216, 0.34);
+  animation-delay: -2.5s;
+}
+
+.bokeh-5 {
+  width: 48px;
+  height: 48px;
+  bottom: 22%;
+  left: 40%;
+  background: rgba(184, 117, 150, 0.34);
+  animation-delay: -6s;
+}
+
+.kdrama-content {
+  position: relative;
+  z-index: 3;
+  max-width: 42rem;
+  margin-block: auto;
+  padding-inline: 0.5rem;
+}
+
+.kdrama-episode {
+  margin: 0 0 1.05rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose-gold);
+  text-shadow: 0 2px 14px rgba(10, 8, 22, 0.85);
+}
+
+.kdrama-year {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.8rem, 12vw, 6.6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.16em;
+  color: var(--ivory);
+  text-shadow: 0 6px 34px rgba(10, 8, 22, 0.82);
+}
+
+.kdrama-title {
+  margin: 0.75rem 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 6vw, 3.45rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.12;
+  color: var(--blush-pink);
+  text-shadow: 0 4px 26px rgba(14, 10, 28, 0.88),
+    0 0 32px rgba(222, 150, 183, 0.25);
+}
+
+.kdrama-subtitle {
+  margin: 0 auto;
+  max-width: 30rem;
+  font-size: clamp(0.98rem, 2.3vw, 1.12rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(247, 240, 232, 0.92);
+  text-shadow: 0 2px 18px rgba(10, 8, 22, 0.9);
+}
+
+.kdrama-divider {
+  width: 72px;
+  height: 1px;
+  margin: 2rem auto 1.9rem;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--rose-pink) 30%,
+    var(--rose-gold) 70%,
+    transparent
+  );
+  opacity: 0.85;
+}
+
+.kdrama-dialogue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.korean-greeting {
+  margin: 0;
+  font-family: var(--font-kr);
+  font-size: clamp(1.55rem, 5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ivory);
+  text-shadow: 0 3px 22px rgba(10, 8, 22, 0.95),
+    0 0 28px rgba(244, 198, 216, 0.34);
+}
+
+.korean-translation {
+  margin: 0;
+  max-width: 28rem;
+  font-size: clamp(0.94rem, 2.3vw, 1.04rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--blush-pink);
+  text-shadow: 0 2px 16px rgba(10, 8, 22, 0.95);
+}
+
+.kdrama-closing-line {
+  margin: 0.45rem 0 0;
+  max-width: 29rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.6vw, 1.24rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: rgba(247, 240, 232, 0.9);
+  text-shadow: 0 2px 16px rgba(10, 8, 22, 0.95);
+}
+
+.kdrama-credit {
+  position: relative;
+  z-index: 3;
+  margin: 2.5rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(244, 198, 216, 0.76);
+  text-shadow: 0 2px 12px rgba(10, 8, 22, 0.9);
+}
+
+.kdrama-content .kdrama-stagger-1,
+.kdrama-content .kdrama-stagger-2,
+.kdrama-content .kdrama-stagger-3,
+.kdrama-content .kdrama-stagger-4,
+.kdrama-content .kdrama-stagger-5 {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kdrama-content.is-visible .kdrama-stagger-1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+.kdrama-content.is-visible .kdrama-stagger-2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.22s;
+}
+.kdrama-content.is-visible .kdrama-stagger-3 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.36s;
+}
+.kdrama-content.is-visible .kdrama-stagger-4 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.52s;
+}
+.kdrama-content.is-visible .kdrama-stagger-5 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.68s;
+}
+
+@media (min-width: 900px) {
+  .kdrama-bg {
+    background-position: center 38%;
+  }
+}
+
+@keyframes kdramaZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bokehFloat {
+  from {
+    transform: translateY(-8px) scale(0.96);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(10px) scale(1.05);
+    opacity: 0.34;
+  }
+}
+
+/* ==========================================================================
+   SECTION 4 — FINAL MESSAGE (PRESERVED KATH GOLAP DESIGN)
+   ========================================================================== */
+.closing-section {
+  min-height: 92vh;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 2.25rem;
+  background: #080616;
+  text-align: center;
+}
+
+.closing-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.closing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  filter: none;
+  opacity: 0.86;
+}
+
+.closing-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 50% 42%,
+      rgba(12, 10, 28, 0.38) 0%,
+      rgba(8, 6, 22, 0.7) 68%,
+      rgba(6, 5, 18, 0.92) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(16, 12, 36, 0.78) 0%,
+      rgba(10, 8, 26, 0.45) 45%,
+      rgba(6, 5, 18, 0.88) 100%
+    );
+}
+
+.closing-content {
+  position: relative;
+  z-index: 2;
+  max-width: 38rem;
+  margin-block: auto;
+  padding: 2rem 1rem;
+}
+
+.closing-moon {
+  margin: 0 auto 1.4rem;
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 16px rgba(248, 225, 166, 0.45));
+}
+
+.closing-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
+}
+
+.closing-text {
+  margin: 0 auto 2.2rem;
+  max-width: 31rem;
+  font-size: clamp(1rem, 2.3vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.72;
+  color: rgba(255, 250, 244, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+}
+
+.closing-signoff {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(244, 198, 216, 0.28);
+  display: inline-block;
+}
+
+.closing-highlight {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 4.4vw, 2.3rem);
+  font-weight: 600;
+  font-style: italic;
+  background: linear-gradient(120deg, #f7f0e8 0%, #d8b68c 54%, #f4c6d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.closing-sub {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 300;
+  color: rgba(248, 245, 240, 0.85);
+}
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: rgba(248, 245, 240, 0.65);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Scroll Reveal Utility & Responsive Tweaks
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 900px) {
+  .hero-img {
+    object-position: center 44%;
+  }
+
+  .closing-img {
+    object-position: center 62%;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-img,
+  .kdrama-bg,
+  .scroll-line,
+  .bokeh,
+  .night-clouds,
+  .lantern-svg,
+  .lantern-burner-glow {
+    animation: none !important;
+  }
+
+  .reveal-hero,
+  .reveal-on-scroll,
+  .kdrama-content .kdrama-stagger-1,
+  .kdrama-content .kdrama-stagger-2,
+  .kdrama-content .kdrama-stagger-3,
+  .kdrama-content .kdrama-stagger-4,
+  .kdrama-content .kdrama-stagger-5 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

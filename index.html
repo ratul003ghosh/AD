@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b081c" />
+  <meta name="description"
+    content="A Sky Full of Wishes — Anindita 2027. A personalised interactive New Year greeting website." />
+  <title>A Sky Full of Wishes — Anindita 2027</title>
+
+  <!-- Google Fonts with graceful local fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <main id="top">
+    <!-- SECTION 1 — OPENING HERO (KATH GOLAP) -->
+    <section id="opening" class="section hero" aria-label="Opening New Year greeting">
+      <div class="hero-media" aria-hidden="true">
+        <img src="./assets/kath-golap-01.jpg" alt="" class="hero-img" loading="eager" decoding="async" />
+        <div class="hero-overlay"></div>
+        <div class="hero-stars"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal-hero">A Little New Year Surprise...</p>
+        <h1 class="hero-title reveal-hero">
+          <span class="hero-title-main">Happy New Year 2027</span>
+          <span class="hero-name">Anindita</span>
+        </h1>
+        <p class="hero-subtitle reveal-hero">
+          May your year be filled with beautiful moments.
+        </p>
+        <a href="#celebration" class="btn btn-gold hero-cta reveal-hero" id="enter-btn">
+          <span>Enter the celebration</span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — INTERACTIVE FIREWORKS & FANUSH FESTIVAL -->
+    <section id="celebration" class="section celebration-section" aria-labelledby="celebration-heading">
+      <!-- Pre-rendered Cinematic Night Sky, Clouds, Stars & Distant City Skyline -->
+      <canvas id="night-backdrop-canvas" class="night-backdrop-canvas" aria-hidden="true"></canvas>
+
+      <!-- Subtle Drifting Atmospheric Clouds -->
+      <div class="night-clouds" aria-hidden="true"></div>
+
+      <!-- Dedicated Fireworks Canvas -->
+      <canvas id="fireworks-canvas" class="fireworks-canvas"
+        aria-label="Interactive night sky. Tap upper sky for fireworks or near the horizon for fanush."></canvas>
+
+      <!-- Floating Header (pointer-events: none so sky taps always work) -->
+      <header class="celebration-header reveal-on-scroll">
+        <h2 id="celebration-heading" class="section-title">A Sky Full of Wishes</h2>
+        <p class="section-lead">
+          Every little light carries a wish for the year ahead.
+        </p>
+        <p class="interaction-hint">
+          Tap the sky for fireworks &middot; Tap near the horizon for fanush &middot; Tap a lantern for its wish.
+        </p>
+      </header>
+
+      <!-- Rising Bengali Fanush Lanterns (6 Wish-Bearing + Horizon Decorative) -->
+      <div id="fanush-layer" class="fanush-layer" aria-label="Floating Bengali sky lanterns"></div>
+
+      <!-- Large Glass-Style Wish Card Modal (No Wish Numbers) -->
+      <div id="wish-modal" class="wish-modal" role="dialog" aria-modal="true" aria-labelledby="wish-modal-title" hidden>
+        <div class="wish-modal-backdrop" data-close-wish></div>
+        <div class="wish-modal-card">
+          <button type="button" id="wish-modal-close" class="wish-modal-close" aria-label="Close wish card">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+          <h3 id="wish-modal-title" class="wish-modal-title"></h3>
+          <p id="wish-modal-body" class="wish-modal-body"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — KOREAN DRAMA ATMOSPHERE (SEOUL NIGHT) -->
+    <section id="kdrama" class="section kdrama-section" aria-labelledby="kdrama-heading">
+      <div class="kdrama-media" aria-hidden="true">
+        <div class="kdrama-bg"></div>
+        <div class="kdrama-grade"></div>
+        <div class="kdrama-grain"></div>
+        <div class="bokeh-layer">
+          <span class="bokeh bokeh-1"></span>
+          <span class="bokeh bokeh-2"></span>
+          <span class="bokeh bokeh-3"></span>
+          <span class="bokeh bokeh-4"></span>
+          <span class="bokeh bokeh-5"></span>
+        </div>
+      </div>
+
+      <div class="letterbox-bar letterbox-top" aria-hidden="true"></div>
+      <div class="letterbox-bar letterbox-bottom" aria-hidden="true"></div>
+
+      <div class="kdrama-content reveal-on-scroll">
+        <p class="kdrama-episode kdrama-stagger-1">EPISODE 01 &middot; A NEW BEGINNING</p>
+        <p class="kdrama-year kdrama-stagger-2" aria-hidden="true">2027</p>
+        <h2 id="kdrama-heading" class="kdrama-title kdrama-stagger-3">A New Season Begins</h2>
+        <p class="kdrama-subtitle kdrama-stagger-4">
+          365 new days. Countless new possibilities.
+        </p>
+
+        <div class="kdrama-divider kdrama-stagger-4" aria-hidden="true"></div>
+
+        <div class="kdrama-dialogue kdrama-stagger-5">
+          <p class="korean-greeting" lang="ko">새해 복 많이 받으세요!</p>
+          <p class="korean-translation">
+            &ldquo;Wishing you happiness and good fortune in the New Year.&rdquo;
+          </p>
+          <p class="kdrama-closing-line">
+            &ldquo;May this year bring you scenes worth remembering.&rdquo;
+          </p>
+        </div>
+      </div>
+
+      <p class="kdrama-credit reveal-on-scroll" aria-label="Anindita's 2027">
+        ANINDITA&rsquo;S 2027
+      </p>
+    </section>
+
+    <!-- SECTION 4 — FINAL MESSAGE (KATH GOLAP) -->
+    <section id="closing" class="section closing-section" aria-labelledby="closing-heading">
+      <div class="closing-media" aria-hidden="true">
+        <img src="./assets/kath-golap-03.jpg" alt="" class="closing-img" loading="lazy" decoding="async" />
+        <div class="closing-overlay"></div>
+      </div>
+
+      <div class="closing-content reveal-on-scroll">
+        <div class="closing-moon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+            <path
+              d="M25.5 8.5C19 9.7 14 15.4 14 22.3C14 30 20.2 36.2 27.9 36.2C30.2 36.2 32.3 35.6 34.2 34.7C31.4 37.3 27.7 39 23.5 39C15.2 39 8.5 32.3 8.5 24C8.5 15.7 15.2 9 23.5 9C24.2 9 24.9 9 25.5 8.5Z"
+              fill="#f8e1a6" />
+          </svg>
+        </div>
+
+        <h2 id="closing-heading" class="closing-title">
+          Anindita, may 2027 be kind to you.
+        </h2>
+        <p class="closing-text">
+          May your family stay happy, your dreams keep growing, and may you
+          always find reasons to smile.
+        </p>
+
+        <div class="closing-signoff">
+          <p class="closing-highlight">Happy New Year 2027</p>
+          <p class="closing-sub">Here&rsquo;s to a beautiful year ahead.</p>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p></p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
