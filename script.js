@@ -1392,7 +1392,7 @@
       spawnWishLantern();
     }
 
-    if (isVisible) {
+    if (isVisible || rockets.length > 0 || particles.length > 0) {
       rafId = window.requestAnimationFrame(animate);
     } else {
       rafId = null;
@@ -1400,7 +1400,7 @@
   }
 
   function ensureLoop() {
-    if (!prefersReducedMotion && rafId === null && isVisible) {
+    if (!prefersReducedMotion && rafId === null) {
       lastTime = 0;
       rafId = window.requestAnimationFrame(animate);
     }
@@ -1469,9 +1469,11 @@
 
     if (y >= getHorizonThresholdY()) {
       // Priority C: Horizon tap ignites & lifts a new decorative Bengali fanush
+      isVisible = true;
       releaseHorizonLantern(x, y);
     } else {
       // Priority B: Sky tap launches a spectacular user-controlled firework
+      isVisible = true;
       launchFirework(x, y, { isUser: true });
       userFireworkCount += 1;
 
