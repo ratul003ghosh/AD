@@ -221,8 +221,8 @@
         t > 0.82
           ? `rgba(232, 201, 155, ${a.toFixed(3)})`
           : t < 0.15
-          ? `rgba(244, 198, 216, ${a.toFixed(3)})`
-          : `rgba(247, 235, 221, ${a.toFixed(3)})`;
+            ? `rgba(244, 198, 216, ${a.toFixed(3)})`
+            : `rgba(247, 235, 221, ${a.toFixed(3)})`;
       bgCtx.beginPath();
       bgCtx.arc(sx, sy, r, 0, Math.PI * 2);
       bgCtx.fill();
@@ -398,8 +398,8 @@
       ratio < 0.33
         ? ["chrysanthemum", "cracklingGold", "comet", "doubleBurst", "ring"]
         : ratio > 0.67
-        ? ["whiteWillow", "ring", "multiStage", "comet", "chrysanthemum"]
-        : ["pinkPeony", "purpleDream", "doubleBurst", "multiStage", "ring"];
+          ? ["whiteWillow", "ring", "multiStage", "comet", "chrysanthemum"]
+          : ["pinkPeony", "purpleDream", "doubleBurst", "multiStage", "ring"];
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -742,24 +742,24 @@
     // depth: 0 = far, 1 = mid, 2 = foreground (passes in front of distant fireworks!)
     const pal =
       DECO_PALETTES[
-        opts.paletteIdx !== undefined
-          ? opts.paletteIdx % DECO_PALETTES.length
-          : Math.floor(Math.random() * DECO_PALETTES.length)
+      opts.paletteIdx !== undefined
+        ? opts.paletteIdx % DECO_PALETTES.length
+        : Math.floor(Math.random() * DECO_PALETTES.length)
       ];
 
     const baseSize =
       depth === 0
         ? randomBetween(8, 13)
         : depth === 1
-        ? randomBetween(18, 28)
-        : randomBetween(34, 46);
+          ? randomBetween(18, 28)
+          : randomBetween(34, 46);
 
     const speed =
       depth === 0
         ? randomBetween(7, 13)
         : depth === 1
-        ? randomBetween(14, 24)
-        : randomBetween(22, 33);
+          ? randomBetween(14, 24)
+          : randomBetween(22, 33);
 
     return {
       depth,

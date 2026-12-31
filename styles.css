@@ -185,43 +185,31 @@ button:focus-visible {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-      circle at 50% 44%,
+  background: radial-gradient(circle at 50% 44%,
       rgba(10, 7, 22, 0.38) 0%,
       rgba(8, 6, 20, 0.62) 60%,
-      rgba(7, 5, 20, 0.88) 100%
-    ),
-    linear-gradient(
-      to bottom,
+      rgba(7, 5, 20, 0.88) 100%),
+    linear-gradient(to bottom,
       rgba(8, 6, 20, 0.35) 0%,
       rgba(8, 6, 20, 0.25) 38%,
-      rgba(7, 5, 20, 0.78) 100%
-    );
+      rgba(7, 5, 20, 0.78) 100%);
 }
 
 .hero-stars {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(
-      1.5px 1.5px at 14% 22%,
+  background-image: radial-gradient(1.5px 1.5px at 14% 22%,
       rgba(255, 248, 225, 0.6),
-      transparent
-    ),
-    radial-gradient(
-      1px 1px at 82% 18%,
+      transparent),
+    radial-gradient(1px 1px at 82% 18%,
       rgba(255, 248, 225, 0.55),
-      transparent
-    ),
-    radial-gradient(
-      1.5px 1.5px at 72% 76%,
+      transparent),
+    radial-gradient(1.5px 1.5px at 72% 76%,
       rgba(245, 203, 120, 0.5),
-      transparent
-    ),
-    radial-gradient(
-      1px 1px at 28% 80%,
+      transparent),
+    radial-gradient(1px 1px at 28% 80%,
       rgba(244, 198, 216, 0.45),
-      transparent
-    );
+      transparent);
   pointer-events: none;
 }
 
@@ -292,12 +280,15 @@ button:focus-visible {
 .hero-eyebrow.reveal-hero {
   animation-delay: 0.2s;
 }
+
 .hero-title.reveal-hero {
   animation-delay: 0.48s;
 }
+
 .hero-subtitle.reveal-hero {
   animation-delay: 0.78s;
 }
+
 .hero-cta.reveal-hero {
   animation-delay: 1.08s;
 }
@@ -330,18 +321,21 @@ button:focus-visible {
   from {
     transform: scale(1);
   }
+
   to {
     transform: scale(1.045);
   }
 }
 
 @keyframes scrollPulse {
+
   0%,
   100% {
     opacity: 0.35;
     transform: scaleY(0.8);
     transform-origin: top;
   }
+
   50% {
     opacity: 0.9;
     transform: scaleY(1);
@@ -361,14 +355,12 @@ button:focus-visible {
   align-items: center;
   justify-content: flex-start;
   padding: clamp(3.2rem, 7.5vh, 4.75rem) 1.25rem clamp(9rem, 18vh, 12rem);
-  background: linear-gradient(
-    to bottom,
-    #040614 0%,
-    #09102b 42%,
-    #151438 76%,
-    #1c1738 92%,
-    #060512 100%
-  );
+  background: linear-gradient(to bottom,
+      #040614 0%,
+      #09102b 42%,
+      #151438 76%,
+      #1c1738 92%,
+      #060512 100%);
   text-align: center;
   cursor: crosshair;
   user-select: none;
@@ -392,21 +384,15 @@ button:focus-visible {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(
-      ellipse 46% 18% at 22% 28%,
+  background: radial-gradient(ellipse 46% 18% at 22% 28%,
       rgba(48, 56, 112, 0.16) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 52% 20% at 78% 36%,
+      transparent 72%),
+    radial-gradient(ellipse 52% 20% at 78% 36%,
       rgba(64, 48, 108, 0.15) 0%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 60% 22% at 50% 62%,
+      transparent 74%),
+    radial-gradient(ellipse 60% 22% at 50% 62%,
       rgba(42, 34, 82, 0.18) 0%,
-      transparent 76%
-    );
+      transparent 76%);
   animation: cloudDrift 28s ease-in-out infinite alternate;
 }
 
@@ -414,6 +400,7 @@ button:focus-visible {
   from {
     transform: translate3d(-1.2%, 0, 0);
   }
+
   to {
     transform: translate3d(1.2%, -0.8%, 0);
   }
@@ -516,8 +503,7 @@ button:focus-visible {
 
 .lantern-wish.is-paused {
   z-index: 7;
-  filter: drop-shadow(0 0 34px rgba(255, 224, 146, 0.96))
-    drop-shadow(0 0 68px rgba(245, 174, 78, 0.52));
+  filter: drop-shadow(0 0 34px rgba(255, 224, 146, 0.96)) drop-shadow(0 0 68px rgba(245, 174, 78, 0.52));
 }
 
 .lantern-wish.is-paused .lantern-svg {
@@ -630,6 +616,7 @@ button:focus-visible {
     opacity: 0;
     transform: translateY(12px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -640,6 +627,7 @@ button:focus-visible {
   from {
     transform: rotate(-2.8deg) translateX(-2px);
   }
+
   to {
     transform: rotate(2.8deg) translateX(2px);
   }
@@ -650,6 +638,7 @@ button:focus-visible {
     opacity: 0.78;
     transform: scale(0.94);
   }
+
   to {
     opacity: 1;
     transform: scale(1.08);
@@ -692,25 +681,19 @@ button:focus-visible {
 .kdrama-grade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-      to bottom,
+  background: linear-gradient(to bottom,
       rgba(6, 5, 18, 0.88) 0%,
       rgba(23, 22, 41, 0.48) 26%,
       rgba(40, 32, 57, 0.44) 55%,
       rgba(23, 22, 41, 0.68) 84%,
-      rgba(8, 6, 22, 0.94) 100%
-    ),
-    radial-gradient(
-      ellipse 72% 58% at 50% 48%,
+      rgba(8, 6, 22, 0.94) 100%),
+    radial-gradient(ellipse 72% 58% at 50% 48%,
       rgba(23, 22, 41, 0.42) 0%,
       rgba(40, 32, 57, 0.28) 54%,
-      rgba(16, 13, 30, 0.62) 100%
-    ),
-    radial-gradient(
-      circle at 82% 38%,
+      rgba(16, 13, 30, 0.62) 100%),
+    radial-gradient(circle at 82% 38%,
       rgba(222, 150, 183, 0.14) 0%,
-      transparent 48%
-    );
+      transparent 48%);
 }
 
 .kdrama-grain {
@@ -854,13 +837,11 @@ button:focus-visible {
   width: 72px;
   height: 1px;
   margin: 2rem auto 1.9rem;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--rose-pink) 30%,
-    var(--rose-gold) 70%,
-    transparent
-  );
+  background: linear-gradient(to right,
+      transparent,
+      var(--rose-pink) 30%,
+      var(--rose-gold) 70%,
+      transparent);
   opacity: 0.85;
 }
 
@@ -933,21 +914,25 @@ button:focus-visible {
   transform: translateY(0);
   transition-delay: 0.08s;
 }
+
 .kdrama-content.is-visible .kdrama-stagger-2 {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 0.22s;
 }
+
 .kdrama-content.is-visible .kdrama-stagger-3 {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 0.36s;
 }
+
 .kdrama-content.is-visible .kdrama-stagger-4 {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 0.52s;
 }
+
 .kdrama-content.is-visible .kdrama-stagger-5 {
   opacity: 1;
   transform: translateY(0);
@@ -964,6 +949,7 @@ button:focus-visible {
   from {
     transform: scale(1);
   }
+
   to {
     transform: scale(1.06);
   }
@@ -974,6 +960,7 @@ button:focus-visible {
     transform: translateY(-8px) scale(0.96);
     opacity: 0.2;
   }
+
   to {
     transform: translateY(10px) scale(1.05);
     opacity: 0.34;
@@ -1014,18 +1001,14 @@ button:focus-visible {
 .closing-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-      circle at 50% 42%,
+  background: radial-gradient(circle at 50% 42%,
       rgba(12, 10, 28, 0.38) 0%,
       rgba(8, 6, 22, 0.7) 68%,
-      rgba(6, 5, 18, 0.92) 100%
-    ),
-    linear-gradient(
-      to bottom,
+      rgba(6, 5, 18, 0.92) 100%),
+    linear-gradient(to bottom,
       rgba(16, 12, 36, 0.78) 0%,
       rgba(10, 8, 26, 0.45) 45%,
-      rgba(6, 5, 18, 0.88) 100%
-    );
+      rgba(6, 5, 18, 0.88) 100%);
 }
 
 .closing-content {
@@ -1118,6 +1101,7 @@ button:focus-visible {
 }
 
 @media (min-width: 900px) {
+
   .hero-img {
     object-position: center 44%;
   }
